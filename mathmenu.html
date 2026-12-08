@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Math simple · KPK, FPB & Prime</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f5f7fa 0%, #e9eef5 100%);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .main-card {
+      max-width: 1000px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-radius: 3rem;
+      box-shadow: 0 25px 40px -15px rgba(0, 20, 30, 0.3), inset 0 1px 3px rgba(255, 255, 255, 0.8);
+      padding: 2rem 2rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      color: #1e2b3a;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.75rem;
+      border-left: 6px solid #3b7fbd;
+      padding-left: 1rem;
+      text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+    }
+
+    h1 span {
+      background: #1e2b3a;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: 500;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      margin-left: auto;
+    }
+
+    /* menu / tab style */
+    .menu {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+      background: rgba(220, 230, 245, 0.5);
+      padding: 0.6rem 1rem;
+      border-radius: 4rem;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .menu-btn {
+      background: transparent;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      font-size: 1.2rem;
+      font-weight: 600;
+      border-radius: 3rem;
+      cursor: pointer;
+      color: #1e3b4f;
+      transition: 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+      flex: 1 0 auto;
+      justify-content: center;
+    }
+
+    .menu-btn i {
+      font-style: normal;
+      font-size: 1.3rem;
+      filter: drop-shadow(0 1px 1px rgba(0,0,0,0.1));
+    }
+
+    .menu-btn:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: #0f2a3b;
+    }
+
+    .menu-btn.active {
+      background: #ffffff;
+      color: #0b2b3f;
+      box-shadow: 0 8px 18px -8px rgba(0, 60, 100, 0.4), 0 0 0 1px rgba(255,255,255,0.9);
+      transform: scale(1.02);
+    }
+
+    /* panels */
+    .panel {
+      display: none;
+      animation: fade 0.2s ease;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0.5; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===== calculator styles ===== */
+    .calc-wrapper {
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 2.5rem;
+      padding: 1.8rem;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 10px 20px -10px rgba(0,0,0,0.2);
+      border: 1px solid rgba(255,255,255,0.7);
+    }
+
+    .calc-screen {
+      background: #1e2b3a;
+      color: #eef5ff;
+      font-size: 2.2rem;
+      padding: 1rem 1.8rem;
+      text-align: right;
+      border-radius: 2rem;
+      margin-bottom: 1.8rem;
+      font-family: 'Fira Mono', 'Courier New', monospace;
+      letter-spacing: 1px;
+      word-break: break-all;
+      box-shadow: inset 0 4px 10px rgba(0,0,0,0.3), 0 4px 8px rgba(255,255,255,0.5);
+      border: 1px solid #8ba9c7;
+    }
+
+    .calc-buttons {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.8rem;
+    }
+
+    .calc-btn {
+      background: white;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1.5rem;
+      font-weight: 600;
+      padding: 1rem 0.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 0 #b0c4d9, 0 8px 12px rgba(0,0,0,0.1);
+      transition: all 0.05s ease-in;
+      color: #1a2d3c;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.8);
+      line-height: 1;
+    }
+
+    .calc-btn:active {
+      transform: translateY(5px);
+      box-shadow: 0 1px 0 #b0c4d9, 0 5px 10px rgba(0,0,0,0.1);
+    }
+
+    .calc-btn.operator {
+      background: #c9ddf0;
+      box-shadow: 0 6px 0 #87a3c0;
+      color: #0c2d44;
+    }
+
+    .calc-btn.clear {
+      background: #f9d2d2;
+      box-shadow: 0 6px 0 #c28b8b;
+      color: #511f1f;
+    }
+
+    .calc-btn.equals {
+      background: #b7d9b1;
+      box-shadow: 0 6px 0 #7fa07a;
+      grid-column: span 2;
+      color: #1a3a1a;
+    }
+
+    .calc-btn.factor {
+      background: #d9d0f0;
+      box-shadow: 0 6px 0 #9d8fbe;
+      color: #2b1e4a;
+    }
+
+    .calc-hint {
+      margin-top: 1.2rem;
+      font-size: 0.9rem;
+      color: #3e5e7a;
+      text-align: center;
+      font-weight: 500;
+      background: rgba(255,255,255,0.6);
+      padding: 0.6rem;
+      border-radius: 3rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* ===== FPB / KPK panel ===== */
+    .fpb-kpk-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.75);
+      backdrop-filter: blur(4px);
+      border-radius: 2rem;
+      padding: 2rem 1.8rem;
+      flex: 1 1 220px;
+      box-shadow: 0 15px 25px -10px rgba(0, 30, 50, 0.2), inset 0 0 0 1px rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.8);
+      transition: 0.2s;
+    }
+
+    .card h2 {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #1c3c50;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      border-bottom: 2px dashed #b6d0e6;
+      padding-bottom: 0.7rem;
+    }
+
+    .card h2 i {
+      font-size: 1.8rem;
+      font-style: normal;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 1.8rem;
+    }
+
+    .input-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .input-row label {
+      font-weight: 600;
+      color: #244b65;
+      width: 40px;
+      font-size: 1.2rem;
+    }
+
+    .input-row input {
+      flex: 1;
+      padding: 0.9rem 1.2rem;
+      border: 2px solid #c7dae9;
+      border-radius: 3rem;
+      font-size: 1.2rem;
+      background: white;
+      outline: none;
+      transition: 0.15s;
+      font-weight: 500;
+      color: #0c2b3f;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    .input-row input:focus {
+      border-color: #3b7fbd;
+      box-shadow: 0 0 0 4px rgba(59, 127, 189, 0.2);
+    }
+
+    .action-btn {
+      background: #2a4d6e;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      padding: 1rem 1.2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.1s;
+      width: 100%;
+      letter-spacing: 0.3px;
+      box-shadow: 0 10px 0 #0d2a40, 0 6px 16px rgba(0,0,0,0.15);
+      margin-bottom: 1.2rem;
+    }
+
+    .action-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 #0d2a40, 0 8px 14px rgba(0,0,0,0.1);
+    }
+
+    .result-box {
+      background: #e4eff9;
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: #10405f;
+      border: 1px solid white;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.05), 0 8px 12px -8px rgba(0,0,0,0.2);
+      word-break: break-word;
+    }
+
+    .result-label {
+      font-size: 1rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #345c7c;
+      margin-bottom: 0.8rem;
+    }
+
+    .error-msg {
+      color: #b13e3e;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 0.5rem;
+      min-height: 1.8rem;
+    }
+
+    /* ===== PRIME CHECKER ===== */
+    .prime-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2rem;
+      padding: 1rem 0.5rem;
+    }
+
+    .prime-card {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(4px);
+      border-radius: 2.5rem;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 480px;
+      box-shadow: 0 20px 30px -12px rgba(0, 30, 50, 0.25), inset 0 0 0 1px rgba(255,255,255,0.9);
+      border: 1px solid rgba(255,255,255,0.9);
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .prime-card h2 {
+      font-size: 1.9rem;
+      font-weight: 600;
+      color: #1c3c50;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .prime-card h2 i {
+      font-style: normal;
+      font-size: 2rem;
+    }
+
+    .prime-input-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-bottom: 1.8rem;
+      background: #f0f6fe;
+      padding: 0.6rem 0.6rem 0.6rem 1.5rem;
+      border-radius: 4rem;
+      border: 1px solid white;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.02);
+    }
+
+    .prime-input-row label {
+      font-weight: 600;
+      color: #244b65;
+      font-size: 1.1rem;
+    }
+
+    .prime-input-row input {
+      flex: 1;
+      padding: 0.9rem 1rem;
+      border: none;
+      border-radius: 3rem;
+      font-size: 1.3rem;
+      background: white;
+      outline: none;
+      font-weight: 500;
+      color: #0c2b3f;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      text-align: right;
+    }
+
+    .prime-input-row input:focus {
+      box-shadow: 0 0 0 3px rgba(59, 127, 189, 0.3);
+    }
+
+    .prime-btn {
+      background: #3b6d9c;
+      border: none;
+      color: white;
+      font-weight: 600;
+      font-size: 1.3rem;
+      padding: 1rem 2rem;
+      border-radius: 3rem;
+      cursor: pointer;
+      transition: 0.1s;
+      width: 100%;
+      letter-spacing: 0.5px;
+      box-shadow: 0 10px 0 #1d3f5c, 0 6px 16px rgba(0,0,0,0.15);
+      margin-bottom: 1.8rem;
+    }
+
+    .prime-btn:active {
+      transform: translateY(6px);
+      box-shadow: 0 4px 0 #1d3f5c, 0 8px 14px rgba(0,0,0,0.1);
+    }
+
+    .prime-result-box {
+      background: #e0edfb;
+      border-radius: 2rem;
+      padding: 1.5rem 1rem;
+      text-align: center;
+      border: 1px solid white;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.03), 0 8px 12px -8px rgba(0,0,0,0.2);
+      min-height: 5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .prime-result-label {
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #345c7c;
+      margin-bottom: 0.4rem;
+    }
+
+    .prime-result-value {
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: #10405f;
+      line-height: 1.2;
+    }
+
+    .prime-verdict {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1a4f6e;
+      margin-top: 0.4rem;
+    }
+
+    .prime-error {
+      color: #b13e3e;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      margin-top: 0.8rem;
+      min-height: 1.8rem;
+    }
+
+    .prime-hint {
+      font-size: 0.85rem;
+      color: #3e5e7a;
+      background: rgba(255,255,255,0.7);
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      letter-spacing: 0.2px;
+    }
+
+    @media (max-width: 650px) {
+      .main-card { padding: 1.5rem; }
+      .calc-buttons { gap: 0.5rem; }
+      .calc-btn { font-size: 1.2rem; padding: 0.8rem 0; }
+      .menu-btn { font-size: 1rem; padding: 0.6rem 0.8rem; }
+      .menu-btn i { font-size: 1rem; }
+      .prime-card { padding: 1.8rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-card">
+    <h1>
+      ✦ math space
+      <span>KPK / FPB</span>
+    </h1>
+
+    <!-- menu with THREE items -->
+    <div class="menu">
+      <button class="menu-btn active" id="menuCalc" data-panel="calcPanel">
+        <i>+ − × ÷ ^ () !</i> 
+      </button>
+      <button class="menu-btn" id="menuFactor" data-panel="factorPanel">
+        <i>⬆ ⬇</i> Least & Most Factor
+      </button>
+      <button class="menu-btn" id="menuPrime" data-panel="primePanel">
+        <i>🔢</i> Prime Checker
+      </button>
+    </div>
+
+    <!-- CALCULATOR PANEL (with all operators: + - × ÷ ^ () ! ) -->
+    <div id="calcPanel" class="panel active">
+      <div class="calc-wrapper">
+        <div class="calc-screen" id="calcScreen">0</div>
+
+        <div class="calc-buttons">
+          <!-- row 1: parentheses, exponent, factorial, clear, backspace -->
+          <button class="calc-btn operator" data-action="(">(</button>
+          <button class="calc-btn operator" data-action=")">)</button>
+          <button class="calc-btn operator" data-action="^">^</button>
+          <button class="calc-btn operator" data-action="!">!</button>
+          <button class="calc-btn clear" data-action="C">C</button>
+
+          <!-- row 2: 7 8 9 ÷ backspace -->
+          <button class="calc-btn" data-action="7">7</button>
+          <button class="calc-btn" data-action="8">8</button>
+          <button class="calc-btn" data-action="9">9</button>
+          <button class="calc-btn operator" data-action="÷">÷</button>
+          <button class="calc-btn operator" data-action="⌫">⌫</button>
+
+          <!-- row 3: 4 5 6 × -->
+          <button class="calc-btn" data-action="4">4</button>
+          <button class="calc-btn" data-action="5">5</button>
+          <button class="calc-btn" data-action="6">6</button>
+          <button class="calc-btn operator" data-action="×">×</button>
+          <button class="calc-btn factor" data-action="=" disabled style="visibility: hidden;">=</button>
+
+          <!-- row 4: 1 2 3 − + -->
+          <button class="calc-btn" data-action="1">1</button>
+          <button class="calc-btn" data-action="2">2</button>
+          <button class="calc-btn" data-action="3">3</button>
+          <button class="calc-btn operator" data-action="−">−</button>
+          <button class="calc-btn operator" data-action="+">+</button>
+
+          <!-- row 5: 0, decimal, equals (span 2) -->
+          <button class="calc-btn" data-action="0">0</button>
+          <button class="calc-btn" data-action=".">.</button>
+          <button class="calc-btn equals" data-action="=">=</button>
+        </div>
+
+        <div class="calc-hint">
+          supports + − × ÷ ^ ( ) !  — factorial only for non‑negative integers
+        </div>
+      </div>
+    </div>
+
+    <!-- LEAST FACTOR (KPK) & MOST FACTOR (FPB) PANEL -->
+    <div id="factorPanel" class="panel">
+      <div class="fpb-kpk-container">
+        <!-- KPK card (Least Common Multiple) -->
+        <div class="card">
+          <h2><i>📈</i> KPK</h2>
+          <div class="input-group">
+            <div class="input-row">
+              <label>A</label>
+              <input type="number" id="kpkA" placeholder="first number" value="12" min="1" step="1">
+            </div>
+            <div class="input-row">
+              <label>B</label>
+              <input type="number" id="kpkB" placeholder="second number" value="18" min="1" step="1">
+            </div>
+          </div>
+          <button class="action-btn" id="calcKPK">compute KPK</button>
+          <div class="result-box">
+            <div class="result-label">Least Common Multiple</div>
+            <span id="kpkResult">—</span>
+          </div>
+          <div class="error-msg" id="kpkError"></div>
+        </div>
+
+        <!-- FPB card (Greatest Common Factor) -->
+        <div class="card">
+          <h2><i>📉</i> FPB</h2>
+          <div class="input-group">
+            <div class="input-row">
+              <label>A</label>
+              <input type="number" id="fpbA" placeholder="first number" value="24" min="1" step="1">
+            </div>
+            <div class="input-row">
+              <label>B</label>
+              <input type="number" id="fpbB" placeholder="second number" value="36" min="1" step="1">
+            </div>
+          </div>
+          <button class="action-btn" id="calcFPB">compute FPB</button>
+          <div class="result-box">
+            <div class="result-label">Greatest Common Factor</div>
+            <span id="fpbResult">—</span>
+          </div>
+          <div class="error-msg" id="fpbError"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIME CHECKER PANEL -->
+    <div id="primePanel" class="panel">
+      <div class="prime-wrapper">
+        <div class="prime-card">
+          <h2><i>🔎</i> Prime Checker</h2>
+
+          <div class="prime-input-row">
+            <label>n =</label>
+            <input type="number" id="primeInput" value="17" min="0" step="1" placeholder="enter integer">
+          </div>
+
+          <button class="prime-btn" id="checkPrimeBtn">check if prime</button>
+
+          <div class="prime-result-box">
+            <div class="prime-result-label">Result</div>
+            <div class="prime-result-value" id="primeResultValue">—</div>
+            <div class="prime-verdict" id="primeVerdict"></div>
+          </div>
+          <div class="prime-error" id="primeError"></div>
+          <div class="prime-hint">
+            prime = only divisible by 1 and itself (n ≥ 2)
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // ---------- PANEL SWITCH (three panels) ----------
+      const menuCalc = document.getElementById('menuCalc');
+      const menuFactor = document.getElementById('menuFactor');
+      const menuPrime = document.getElementById('menuPrime');
+      const calcPanel = document.getElementById('calcPanel');
+      const factorPanel = document.getElementById('factorPanel');
+      const primePanel = document.getElementById('primePanel');
+
+      function setActivePanel(activePanel, activeBtn, otherBtns, otherPanels) {
+        // hide all panels
+        [calcPanel, factorPanel, primePanel].forEach(p => p.classList.remove('active'));
+        [menuCalc, menuFactor, menuPrime].forEach(b => b.classList.remove('active'));
+        // show active
+        activePanel.classList.add('active');
+        activeBtn.classList.add('active');
+      }
+
+      menuCalc.addEventListener('click', () => setActivePanel(calcPanel, menuCalc));
+      menuFactor.addEventListener('click', () => setActivePanel(factorPanel, menuFactor));
+      menuPrime.addEventListener('click', () => setActivePanel(primePanel, menuPrime));
+
+      // ---------- CALCULATOR LOGIC (supports + - × ÷ ^ ( ) ! ) ----------
+      const screen = document.getElementById('calcScreen');
+      let currentExpression = '0';
+
+      function updateScreen() {
+        screen.textContent = currentExpression || '0';
+      }
+
+      function evaluateExpression(expr) {
+        let jsExpr = expr
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/\^/g, '**');
+
+        function factorial(n) {
+          if (n < 0 || !Number.isInteger(n)) throw new Error('factorial only for non‑negative integers');
+          if (n === 0 || n === 1) return 1;
+          let res = 1;
+          for (let i = 2; i <= n; i++) res *= i;
+          return res;
+        }
+
+        // replace simple factorial: integer!
+        jsExpr = jsExpr.replace(/(\d+)!/g, (match, num) => {
+          return factorial(parseInt(num, 10)).toString();
+        });
+
+        // handle factorial after parentheses: ( ... )!
+        let maxIter = 20;
+        while (jsExpr.includes(')!') && maxIter-- > 0) {
+          let closeIndex = jsExpr.indexOf(')!');
+          if (closeIndex === -1) break;
+          let openIndex = -1;
+          let depth = 0;
+          for (let i = closeIndex; i >= 0; i--) {
+            if (jsExpr[i] === ')') depth++;
+            if (jsExpr[i] === '(') {
+              depth--;
+              if (depth === 0) { openIndex = i; break; }
+            }
+          }
+          if (openIndex === -1) break;
+          const inner = jsExpr.slice(openIndex + 1, closeIndex);
+          let innerJs = inner.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-').replace(/\^/g, '**');
+          innerJs = innerJs.replace(/(\d+)!/g, (m, n) => factorial(parseInt(n, 10)).toString());
+          if (innerJs.includes('!')) throw new Error('nested factorial too complex');
+          let innerVal;
+          try {
+            innerVal = Function('"use strict"; return (' + innerJs + ')')();
+          } catch (e) {
+            throw new Error('invalid factorial expression');
+          }
+          const factVal = factorial(innerVal);
+          const before = jsExpr.slice(0, openIndex);
+          const after = jsExpr.slice(closeIndex + 2);
+          jsExpr = before + factVal.toString() + after;
+        }
+
+        if (jsExpr.includes('!')) throw new Error('unsupported factorial form');
+
+        try {
+          const result = Function('"use strict"; return (' + jsExpr + ')')();
+          if (isNaN(result)) throw new Error('not a number');
+          return result;
+        } catch (e) {
+          throw new Error('invalid expression');
+        }
+      }
+
+      document.querySelectorAll('.calc-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const action = btn.getAttribute('data-action');
+          if (!action || (action === '=' && btn.disabled)) return;
+
+          if (action === 'C') {
+            currentExpression = '0';
+            updateScreen();
+            return;
+          }
+
+          if (action === '⌫') {
+            if (currentExpression.length <= 1) {
+              currentExpression = '0';
+            } else {
+              currentExpression = currentExpression.slice(0, -1);
+            }
+            updateScreen();
+            return;
+          }
+
+          if (action === '=') {
+            try {
+              const result = evaluateExpression(currentExpression);
+              currentExpression = result.toString();
+            } catch (err) {
+              currentExpression = 'Error';
+            }
+            updateScreen();
+            return;
+          }
+
+          if (currentExpression === '0' && action !== '.' && action !== '!' && action !== ')' && action !== '^' && !isNaN(parseInt(action))) {
+            currentExpression = action;
+          } else if (currentExpression === 'Error') {
+            currentExpression = action;
+          } else {
+            currentExpression += action;
+          }
+          updateScreen();
+        });
+      });
+
+      updateScreen();
+
+      // ---------- KPK (LCM) and FPB (GCD) ----------
+      function gcd(a, b) {
+        a = Math.abs(a);
+        b = Math.abs(b);
+        while (b) {
+          [a, b] = [b, a % b];
+        }
+        return a;
+      }
+
+      function lcm(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return Math.abs(a * b) / gcd(a, b);
+      }
+
+      const kpkA = document.getElementById('kpkA');
+      const kpkB = document.getElementById('kpkB');
+      const kpkResult = document.getElementById('kpkResult');
+      const kpkError = document.getElementById('kpkError');
+      document.getElementById('calcKPK').addEventListener('click', () => {
+        kpkError.textContent = '';
+        const a = Number(kpkA.value);
+        const b = Number(kpkB.value);
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) {
+          kpkError.textContent = 'use positive integers';
+          kpkResult.textContent = '—';
+          return;
+        }
+        try {
+          kpkResult.textContent = lcm(a, b);
+        } catch (e) {
+          kpkError.textContent = 'error';
+          kpkResult.textContent = '—';
+        }
+      });
+
+      const fpbA = document.getElementById('fpbA');
+      const fpbB = document.getElementById('fpbB');
+      const fpbResult = document.getElementById('fpbResult');
+      const fpbError = document.getElementById('fpbError');
+      document.getElementById('calcFPB').addEventListener('click', () => {
+        fpbError.textContent = '';
+        const a = Number(fpbA.value);
+        const b = Number(fpbB.value);
+        if (!Number.isInteger(a) || !Number.isInteger(b) || a <= 0 || b <= 0) {
+          fpbError.textContent = 'use positive integers';
+          fpbResult.textContent = '—';
+          return;
+        }
+        try {
+          fpbResult.textContent = gcd(a, b);
+        } catch (e) {
+          fpbError.textContent = 'error';
+          fpbResult.textContent = '—';
+        }
+      });
+
+      // ---------- PRIME CHECKER ----------
+      const primeInput = document.getElementById('primeInput');
+      const checkPrimeBtn = document.getElementById('checkPrimeBtn');
+      const primeResultValue = document.getElementById('primeResultValue');
+      const primeVerdict = document.getElementById('primeVerdict');
+      const primeError = document.getElementById('primeError');
+
+      // Efficient primality test: trial division up to sqrt(n)
+      function isPrime(n) {
+        if (!Number.isInteger(n)) return false;
+        if (n <= 1) return false;          // 0 and 1 are not prime
+        if (n === 2) return true;
+        if (n % 2 === 0) return false;     // even numbers > 2
+        const limit = Math.floor(Math.sqrt(n));
+        for (let i = 3; i <= limit; i += 2) {
+          if (n % i === 0) return false;
+        }
+        return true;
+      }
+
+      function checkPrime() {
+        primeError.textContent = '';
+        primeVerdict.textContent = '';
+        const rawValue = primeInput.value.trim();
+        if (rawValue === '') {
+          primeError.textContent = 'enter an integer';
+          primeResultValue.textContent = '—';
+          return;
+        }
+        const n = Number(rawValue);
+        if (!Number.isInteger(n) || n < 0) {   // allow 0? we reject negative and non-integers, but 0 and 1 are handled by isPrime
+          primeError.textContent = 'please enter a non‑negative integer';
+          primeResultValue.textContent = '—';
+          return;
+        }
+        // For very large numbers (beyond safe integer) we can warn but still compute if safe.
+        if (!Number.isSafeInteger(n)) {
+          primeError.textContent = 'number too large for accurate primality check (max 2^53-1)';
+          primeResultValue.textContent = '—';
+          return;
+        }
+
+        const prime = isPrime(n);
+        primeResultValue.textContent = prime ? 'PRIME' : 'NOT PRIME';
+        if (n === 2) {
+          primeVerdict.textContent = '2 is the only even prime number';
+        } else if (prime) {
+          primeVerdict.textContent = `${n} is a prime number`;
+        } else if (n === 0) {
+          primeVerdict.textContent = '0 is not prime (neither prime nor composite)';
+        } else if (n === 1) {
+          primeVerdict.textContent = '1 is not prime (by definition)';
+        } else {
+          primeVerdict.textContent = `${n} is composite (not prime)`;
+        }
+      }
+
+      checkPrimeBtn.addEventListener('click', checkPrime);
+      primeInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') checkPrime();
+      });
+
+      // ---------- INIT DEMO ----------
+      window.addEventListener('load', () => {
+        document.getElementById('calcKPK').click();
+        document.getElementById('calcFPB').click();
+        checkPrime();   // show result for default value 17
+      });
+    })();
+  </script>
+</body>
+</html>
